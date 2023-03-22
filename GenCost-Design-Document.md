@@ -11,13 +11,10 @@ The independent variables that we are using in the current model are a manual co
 ## Regression options:
 
 | Model | Dimensionality reduction | Can fit gamma distribution dependent variables | Is simple to implement | Notes |
---- | --- | --- | --- | --- |
-|Generalized linear regression model|No|Yes|Yes|Not generally done in Python, but it seems that it's now [possible](https://scikit-learn.org/stable/modules/linear_model.html#generalized-linear-models). This is just a linear regression model that compensates for a non-normal dependent variable.|
+| --- | --- | --- | --- | --- |
+|Generalized linear regression model|No|Yes|Yes| Not generally done in Python, but it seems that it's now [possible](https://scikit-learn.org/stable/modules/linear_model.html#generalized-linear-models). This is just a linear regression model that compensates for a non-normal dependent variable.|
 |Generalized linear regression model|data2|data3|data4|data5|
-|Generalized linear regression model|data2|data3|data4|data5|
-|Generalized linear regression model|data2|data3|data4|data5|
-|Generalized linear regression model|data2|data3|data4|data5|
-|Generalized linear regression model|data2|data3|data4|data5|
+
 
 # Modules
 ## 1. regressions
