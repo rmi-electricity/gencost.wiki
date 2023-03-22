@@ -12,7 +12,6 @@ The independent variables that we are using in the current model are a manual co
 
 | Model | Dimensionality reduction | Can fit gamma distribution dependent variables | Is simple to implement using out-of-the-box tools | Notes |
 | --- | --- | --- | --- | --- |
-
 |Linear regression model|No|No|Yes|This is what the legacy script uses.|
 |Lasso linear regression model|Yes|No|Yes|This is a [model](https://en.wikipedia.org/wiki/Lasso_(statistics)) that goes through each predictor variable, and either keeps or omits them, based on their predictive power. It won't cluster our independent variables, nor will it do anything fancy in the modeling; it will just knock out uninformative independent variables.|
 |Factor analysis + latent variable analysis|Yes|No|Only in R|[Factor analysis](https://en.wikipedia.org/wiki/Factor_analysis) is a tool for finding variables which correlate, which are said to be manifest variables of the same 'latent' variable. [Latent variable analysis](https://en.wikipedia.org/wiki/Latent_variable_model) is a type of regression model that compensates for the ways in which these (many) manifest variables correlate with each other in predictable ways in order to predict another variable. For example, we might decide that shoe size, shirt size, and pant size are all manifest variables that correlate with the same latent variable, 'body size'. This will give us more statistical insight into the ways in which our variables interact with each other, but TBD if we need that level of insight.|
