@@ -6,7 +6,13 @@ In which we describe good and useful things about the system we are building.
 The dependent variable is probably not, strictly-speaking, normally-distributed (eg it is count data, and likely cannot be negative; it is likely a gamma distribution)
 
 ### Independent variables
-The independent variables that we are using in the current model are a composite of upstream variables, which we might want to reconsider at this point.
+The independent variables that we are using in the current model are a manual composite of upstream variables, which we might want to reconsider at this point. We might consider implementing a regression model that does its own dimensionality reduction in order to avoid this issue.
+
+## Regression options:
+
+| Model | Dimensionality reduction | Can fit gamma distribution dependent variables | Is simple to implement |
+--- | --- | --- | --- |
+|data1|data2|data3|data4|
 
 # Modules
 ## 1. regressions
