@@ -1,10 +1,11 @@
 RMI
+
 Spring 2023
 
 # Top-level discussion
 ## Problems
 ### Dependent variable
-The dependent variable is probably not, strictly-speaking, normally-distributed (eg it is count data, and likely cannot be negative; it is likely a gamma distribution)
+The dependent variable is probably not, strictly-speaking, normally-distributed (it is likely count data, and cannot be negative?; If so, it is likely a gamma distribution). If we do not fit a model that can compensate for this, then our beta values will be inaccurate, and some of our fitted values may be impossible (ie negative).
 
 ### Independent variables
 The independent variables that we are using in the current model are a manual composite of upstream variables, which we might want to reconsider at this point. We might consider implementing a regression model that does its own dimensionality reduction in order to avoid this issue.
