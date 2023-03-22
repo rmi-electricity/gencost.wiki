@@ -1,4 +1,5 @@
-In which we describe good and useful things about the system we are building.
+RMI
+Spring 2023
 
 # Top-level discussion
 ## Problems
