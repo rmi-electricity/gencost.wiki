@@ -21,8 +21,8 @@ The independent variables that we are using in the current model are a manual co
 |Scikit Learn univariate/multivariate imputation|No|No|Yes|If we give [Scikit Learn](https://scikit-learn.org/stable/modules/impute.html) a single variable, it will replace missing values with this variable's avg; if we give Scikit Learn a series of predictor variables (eg our whole mess of predictors), it will fit regression models on its own and use its findings to fill in the blank values. This is essentially an automated version of what we have going on now, and aside from how automatic it would be, it's hard to think of another virtue for this method.|
 
 
-# Modules
-## 1. regressions
+# Functions to be built
+## 1. Regressions
 
 Input: a series of 2d matrices/dataframes
 Output: 
