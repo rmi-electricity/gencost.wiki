@@ -37,6 +37,8 @@ Output:
 
 If the input is sufficiently bad (negative values, missing values, floats where there should be integers), the script should either return an error and return nothing; or it should return as many sensible output values as it can and return NULL values for the bad input rows and make a note of this in a log.
 
+_I think we should run type, bounds, and probably a few other checks on all the inputs. If there are violations, we want to report them and fail. We've used [`pandera`](https://github.com/unionai-oss/pandera) for things like this and it works pretty well. We will likely just drop the bad data but I would rather do that explicitly rather than have it as part of the estimating process._ 
+
 #### __Good input__
 
 If the input values are within expected parameters, the output values should not be: 1. negative if only positive values are permitted; 2. highly unlikely (eg we find the central 99% of values for known dependent variables, and if our fitted value is outside of that range, then we may call it suspiciously unlikely); 3. missing; 4. all returned values should not be identical to each other
