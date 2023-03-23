@@ -32,6 +32,7 @@ We may be able to break up $T_{g,y}$ into sub-components, however we don't view 
 
 $$\frac{T_{g,y} - W_{g,y}}{K_g I_y } + \frac{W_{g,y}}{K_g I_y R_g} =fom_g + vom_g  F_{g,y} \times 8760 + som_g  S_{g,y}$$
 
+
 In addition to these strict cost relationships, there are other factors that influence cost about which we have data:
 
 | Factor | Description |
