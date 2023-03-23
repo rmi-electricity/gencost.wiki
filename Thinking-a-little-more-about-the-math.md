@@ -28,6 +28,12 @@ We can factor out $K_g$, $I_y$, $R_g$, from the right side, which turns $fom_g$ 
 $$\frac{T_{g,y}}{K_g I_y R_g}=fom_g + vom_g  F_{g,y} \times 8760 + som_g  S_{g,y}$$
 
 
+We may be able to break up $T_{g,y}$ into sub-components, however we don't view these components as being useful to infer $fom_g$, $vom_g$, and $som_g$. The category that might be reliable is the total wage cost $W_{g,y}$, allowing something like this.
+
+$$\frac{T_{g,y} - W_{g,y}}{K_g I_y } + \frac{W_{g,y}}{K_g I_y R_g} =fom_g + vom_g  F_{g,y} \times 8760 + som_g  S_{g,y}$$
+
+
+
 
 
 
