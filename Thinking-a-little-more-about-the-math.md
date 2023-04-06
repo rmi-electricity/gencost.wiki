@@ -43,7 +43,11 @@ In addition to these strict cost relationships, there are other factors that inf
 | more...| |
 
 
+Some stuff from the previous model...### 
 
 
+$$fom_{ST} = f(median cf category, wage scale, capacity, gas dummy, oil dummy, pollution control costs, age relative to average, pulverized coal, supercritical)$$
+
+$$vom_{ST} = f(median\textunderscore cf category, wage scale, generation, gas dummy, oil dummy, pollution control costs, age relative to average, age of observation,CHP, fluidized bed, supercritical)$$
 
 
