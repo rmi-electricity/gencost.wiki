@@ -9,8 +9,14 @@
   - Regression
 - Metric Estimation: This process takes in coefficients and the cluster definitions from ML and combines it with each dataset from `waterfall` to either validate itself and ML (in the case of `data_by_subplant`) or create final `hist_metrcs` and `ep_metrcs` from `hist_data` and `ep_data` respectively.
   - This process must calculate the following key metrics `vom_per_mwh`, `fom_per_kw`, `som_per_kw`.
-  - In the validation step we follow the same process but add a check to verify the following:
-     ...
+  - In the validation step we follow the same process but add a check to verify the following: 
+
+
+$$\texttt{real\\_opex} = \texttt{vom\\_per\\_mwh} \times \texttt{gross\\_generation\\_mwh}$$
+
+$$+ 1000 \texttt{fom\\_per\\_kw} \times \texttt{capacity\\_mw}$$
+
+$$+ 1000\texttt{som\\_per\\_kw} \times \texttt{generator\\_starts} \times \texttt{capacity\\_mw}$$
 
 
 
