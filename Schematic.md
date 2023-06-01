@@ -12,11 +12,13 @@
   - In the validation step we follow the same process but add a check to verify the following: 
 
 
-$$\texttt{real\\_opex} = \texttt{vom\\_per\\_mwh} \times \texttt{gross\\_generation\\_mwh}$$
+$$\texttt{real\\_opex} = $$
 
-$$+ 1000 \texttt{fom\\_per\\_kw} \times \texttt{capacity\\_mw}$$
+$$ \texttt{vom\\_per\\_mwh} \times \texttt{gross\\_generation\\_mwh}$$
 
-$$+ 1000\texttt{som\\_per\\_kw} \times \texttt{generator\\_starts} \times \texttt{capacity\\_mw}$$
+$$ + 1000 \texttt{fom\\_per\\_kw} \times \texttt{capacity\\_mw}$$
+
+$$ \quad + 1000\texttt{som\\_per\\_kw} \times \texttt{generator\\_starts} \times \texttt{capacity\\_mw}$$
 
 
 
