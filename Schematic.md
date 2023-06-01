@@ -38,7 +38,24 @@ flowchart TD
 
 ```
 
+A possible tweak that could result in better clusters, or at least an easier process for allocating `ep_data` rows to clusters.
 
+```mermaid
+
+flowchart TD
+    A{Waterfall} --> | ep_data | Clu{Clustering}
+    Clu --> |clusters| F{Regression}
+    A --> | data_by_subplant | F
+    Clu --> |clusters| ME
+    F --> |coef| ME
+    A --> | data_by_subplant | ME{Metric Est}
+    A --> |hist_data| ME
+    A --> |ep_data| ME
+    ME --> V(validation_metrics)
+    ME --> HM(hist_metrics)
+    ME --> PM(ep_metrics)
+
+```
 
 
 
