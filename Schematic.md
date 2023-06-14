@@ -2,8 +2,8 @@
 
 - Waterfall: The gencost python code that prepares the various combinations of data to be used throughout gencost. It produces 3 outputs which share nearly all the same columns.
   - `data_by_subpant`: The core of power plant data for which we have all variables and so can be used in the regressions to determine the coefficients. Parts of this data are grouped at the subplant level, and some at the pf_subplant level.
-  - `hist_data`: Historical data, similar to previous but it includes power plants for certain data is missing so must be excluded from `data_by_subplant`. This data is at the generator level.
-  - `ep_data`: Eternal present data, largely the same as `hist_data` except that in cases where plants began operation after the our dataset begins or changed fuel source, we adjust or add data for past years so that each generator operates in all years as it might have if its characteristics were as they are today.
+  - `hist_data`: Historical data, similar to previous but it includes power plants for which certain data is missing so must be excluded from `data_by_subplant`. This data is at the generator level.
+  - `ep_data`: Eternal present data, largely the same as `hist_data` except that in cases where plants began operation after our dataset begins or changed fuel source, we adjust or add data for past years so that each generator operates in all years as it might have if its characteristics were as they are today.
 - ML
   - Clustering
   - Regression
