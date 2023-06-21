@@ -1,4 +1,4 @@
-# A simplified schematic of the proposed metric estimation process
+# A schematic of the proposed metric estimation process
 
 - Waterfall: The gencost python code that prepares the various combinations of data to be used throughout gencost. It produces 3 outputs which share nearly all the same columns.
   - `data_by_subpant`: The core of power plant data for which we have all variables and so can be used in the regressions to determine the coefficients. Parts of this data are grouped at the subplant level, and some at the pf_subplant level.
