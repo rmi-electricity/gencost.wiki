@@ -21,6 +21,15 @@ $$ + 1000 \texttt{fom\\_per\\_kw} \times \texttt{capacity\\_mw}$$
 $$ \quad + 1000\texttt{som\\_per\\_kw} \times \texttt{generator\\_starts} \times \texttt{capacity\\_mw}$$
 
 
+Or in the R variables.
+
+$$\texttt{real\\_opex} = $$
+
+$$ \texttt{real\\_variable\\_opex\\_per\\_MWh\\_est} \times \texttt{gross\\_generation\\_mwh}$$
+
+$$ + 1000 \texttt{real\\_fixed\\_opex\\_per\\_kW\\_no\\_starts\\_est} \times \texttt{capacity\\_mw}$$
+
+$$ \quad + 1000\texttt{real\\_opex\\_per\\_kW\\_start} \times \texttt{generator\\_starts} \times \texttt{capacity\\_mw}$$
 
 ```mermaid
 
