@@ -1,5 +1,6 @@
 # A schematic of the proposed metric estimation process
 
+## Description
 - Waterfall: The gencost python code that prepares the various combinations of data to be used throughout gencost. It produces 3 outputs which share nearly all the same columns.
   - `data_by_subpant`: The core of power plant data for which we have all variables and so can be used in the regressions to determine the coefficients. Parts of this data are grouped at the subplant level, and some at the pf_subplant level.
   - `hist_data`: Historical data, similar to previous but it includes power plants for which certain data is missing so must be excluded from `data_by_subplant`. This data is at the generator level.
@@ -31,6 +32,9 @@ $$ + 1000 \texttt{real\\_fixed\\_opex\\_per\\_kW\\_no\\_starts\\_est} \times \te
 
 $$ \quad + 1000\texttt{real\\_opex\\_per\\_kW\\_start} \times \texttt{generator\\_starts} \times \texttt{capacity\\_mw}$$
 
+
+## Clusters defined by subplant
+
 ```mermaid
 
 flowchart TD
@@ -46,6 +50,8 @@ flowchart TD
     ME --> PM(ep_metrics)
 
 ```
+
+## Clusters defined by generator
 
 A possible tweak that could result in better clusters, or at least an easier process for allocating `ep_data` rows to clusters.
 
