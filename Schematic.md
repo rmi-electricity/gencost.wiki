@@ -72,7 +72,26 @@ flowchart TD
 
 ```
 
+## Metric estimation
 
+We define a function $h$ that takes in a dataframe from the python side of gencost (e.g. `data_by_subplant`, `hist_data`, or `ep_data`) and returns a dataframe containing only the adjusted columns that are used the regression. We prepare the data for the regression as follows:
+
+$$ \mathbf{G} = h(\texttt{data\\_by\\_subplant}); \qquad \mathbf{d} = \texttt{data\\_by\\_subplant}[\texttt{real\\_opex}] $$
+
+
+We can then calculate the model parameters or coefficients $\mathbf{m}$ using the left inverse of $\mathbf{G}$:
+
+$$ \mathbf{m} = (\mathbf{G}^T \mathbf{G})^{-1} \mathbf{G}^T \mathbf{d}$$
+
+Because our goal is to break the dependent variable into cost components, we don't want to calculate the fitted values but rather a sort of decomposed fitted value $\mathbf{F}$:
+
+$$\mathbf{F} = \mathbf{G} \times diag(\mathbf{m})$$
+
+Next we define an $n\times 3$ matrix $\mathbf{L}$ which we use to sum the $n$ columns of $\mathbf{F}$ into 3 columns, one for each of the kinds of costs we are interested in, i.e. fixed, variable, and start.
+
+$$\mathbf{F}' = \mathbf{F} \mathbf{L}$$
+
+To calculate the final generator-level metrics of FOM, VOM, and SOM, we then divide $\mathbf{F}'$ element-wise by $\mathbf{Q}$ which has $m$ rows and 3 columns, the first being capacity, the second generation, and the third starts times capacity.
 
 
 
