@@ -74,7 +74,7 @@ flowchart TD
 
 ## Metric estimation
 
-We define a function $h$ that takes in a dataframe from the python side of gencost (e.g. `data_by_subplant`, `hist_data`, or `ep_data`) and returns a dataframe containing only the adjusted columns that are used the regression. We prepare the data for the regression as follows:
+We define a function $h$ that takes in a dataframe from the python side of gencost (e.g. `data_by_subplant`, `hist_data`, or `ep_data`) and returns a dataframe containing only the adjusted columns that are used in the regression. We prepare the data for the regression as follows:
 
 $$ \mathbf{G} = h(\texttt{data\\_by\\_subplant}); \qquad \mathbf{d} = \texttt{data\\_by\\_subplant}[\texttt{real\\_opex}] $$
 
