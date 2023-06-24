@@ -91,6 +91,10 @@ Next we define an $n\times 3$ matrix $\mathbf{L}$ which we use to sum the $n$ co
 
 $$\mathbf{F}' = \mathbf{F} \mathbf{L}$$
 
+
+$$\mathbf{F}' = \left[ \sum_f \mathbf{f}_j \quad   \sum_v \mathbf{f}_j \quad   \sum_s \mathbf{f}_j \right] $$
+
+
 To calculate the final generator-level metrics of FOM, VOM, and SOM, we then divide $\mathbf{F}'$ element-wise by $\mathbf{Q}$ which has $m$ rows and 3 columns, the first being capacity, the second generation, and the third starts times capacity.
 
 
