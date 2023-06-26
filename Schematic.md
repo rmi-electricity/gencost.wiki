@@ -94,13 +94,6 @@ $$\mathbf{D}' = \mathbf{D} \mathbf{L}$$
 $$\mathbf{D}' = \left[ \sum_f \mathbf{d}_j \quad \sum_v \mathbf{d}_j \quad   \sum_s \mathbf{d}_j \right] $$
 
 
-f = fixed = {capacity_adj, gas_fixed_adj, oil_fixed_adj, CHP_fixed_adj, pollution_fixed_adj, pulverized_coal_fixed_adj, duct_burners_fixed_adj, supercritical_fixed_adj, age_fixed_adj, oil_age_fixed_adj, gas_pollution_fixed_adj}
-
-v = variable = {gen_adj, oil_variable_adj, pollution_variable_adj, age_variable_adj, fluidized_bed_variable_adj, CHP_variable_adj, supercritical_variable_adj, gas_age_variable_adj, duct_burners_variable_adj, oil_age_variable_adj}
-
-s = starts = {starts_adj, gas_starts_adj, oil_starts_adj}
-
-
 To calculate the final generator-level metrics of FOM, VOM, and SOM, we then divide $\mathbf{F}'$ element-wise by $\mathbf{Q}$ which has $m$ rows and 3 columns, the first being capacity, the second generation, and the third starts times capacity.
 
 If we put this into a mashup of python and R pseudocode it would look something like this:
