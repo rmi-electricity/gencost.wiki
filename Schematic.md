@@ -153,7 +153,7 @@ def calc_metrics(input_data, coefficients):
         input_data.select("gross_generation_mwh")
     )
     # real_opex_per_kW_start
-    som = sum(decomposed_fitted.select(fixed_cols), axis="columns") / (
+    som = sum(decomposed_fitted.select(start_cols), axis="columns") / (
         input_data.select("capacity_mw") * input_data.select("generator_starts") * 1000
     )
     return fom, vom, som
