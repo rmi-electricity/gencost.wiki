@@ -142,30 +142,35 @@ def h(data):
     # variables (from Patio Model Fossil Cost Analysis.R:1432:1553)
     pass
 
+
 def calc_metrics(input_data, coefficients):
-    
     # calculate independent variable values from any input data and select only those
     # particular adjusted values that have regression coefficients
     ind_var_values = h(input_data).select(coefficients.columns)
-    
+
     # element-wise multiplication of independent variable values with coefficients
     decomposed_fitted = ind_var_values * coefficients
-    
+
     # real_fixed_opex_per_kW_no_starts_est
-    fom = decomposed_fitted.select(fixed_cols) / (input_data.select("capacity_mw") * 1000)
+    fom = sum(decomposed_fitted.select(fixed_cols), axis="columns") / (
+        input_data.select("capacity_mw") * 1000
+    )
     # real_variable_opex_per_MWh_est
-    vom = decomposed_fitted.select(variable_cols) / (input_data.select("gross_generation_mwh"))
+    vom = sum(decomposed_fitted.select(variable_cols), axis="columns") / (
+        input_data.select("gross_generation_mwh")
+    )
     # real_opex_per_kW_start
-    som = decomposed_fitted.select(fixed_cols) / (
+    som = sum(decomposed_fitted.select(fixed_cols), axis="columns") / (
         input_data.select("capacity_mw") * input_data.select("generator_starts") * 1000
     )
     return fom, vom, som
+
 
 # add the additional adjusted columns that are the independent variables
 augmented = h(data_by_suplant)
 
 # make sure we are using all the independent variables in all the right places
-# this is a stand-in for where this should reall happen 
+# this is a stand-in for where this should reall happen
 assert sorted(ind_vars) == sorted(fixed_cols + variable_cols + start_cols)
 
 # run the regression, much more happens here like clustering though
@@ -174,7 +179,7 @@ model = lm(dep_var ~ ind_vars, data=augmented)
 # Calculate the three types of metrics
 for_validation = calc_metrics(data_by_subplant, model.coefficients)
 
-assert sum(for_validation, axis='columns') == model.fitted_dependent_variable
+assert sum(for_validation, axis="columns") == model.fitted_dependent_variable
 
 historical = calc_metrics(hist_data, model.coefficients)
 eternal_present = calc_metrics(ep_data, model.coefficients)
