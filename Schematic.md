@@ -74,28 +74,110 @@ flowchart TD
 
 ## Metric estimation
 
-We define a function $h$ that takes in a dataframe from the python side of gencost (e.g. `data_by_subplant`, `hist_data`, or `ep_data`) and returns a dataframe containing only the adjusted columns that are used in the regression. We prepare the data for the regression as follows:
+We define a function $h$ that takes in a dataframe from the python side of gencost (e.g. `data_by_subplant`, `hist_data`, or `ep_data`) and returns a dataframe containing only the adjusted columns that are the independent variables used in the regression. We prepare the data for the regression as follows:
 
 $$ \mathbf{G} = h(\texttt{data\\_by\\_subplant}); \qquad \mathbf{d} = \texttt{data\\_by\\_subplant}[\texttt{real\\_opex}] $$
-
 
 We can then calculate the model parameters or coefficients $\mathbf{m}$ using the left inverse of $\mathbf{G}$:
 
 $$ \mathbf{m} = (\mathbf{G}^T \mathbf{G})^{-1} \mathbf{G}^T \mathbf{d}$$
 
-Because our goal is to break the dependent variable into cost components, we don't want to calculate the fitted values but rather a sort of decomposed fitted value $\mathbf{F}$:
+Because our goal is to break the dependent variable into cost components, we don't want to calculate the fitted values but rather a sort of decomposed fitted value $\mathbf{D}$:
 
-$$\mathbf{F} = \mathbf{G} \times diag(\mathbf{m})$$
+$$\mathbf{D} = \mathbf{G} \times diag(\mathbf{m})$$
 
 Next we define an $n\times 3$ matrix $\mathbf{L}$ which we use to sum the $n$ columns of $\mathbf{F}$ into 3 columns, one for each of the kinds of costs we are interested in, i.e. fixed, variable, and start.
 
-$$\mathbf{F}' = \mathbf{F} \mathbf{L}$$
+$$\mathbf{D}' = \mathbf{D} \mathbf{L}$$
 
 
-$$\mathbf{F}' = \left[ \sum_\mathbf{f} \mathbf{f}_j \quad \sum_v \mathbf{f}_j \quad   \sum_s \mathbf{f}_j \right] $$
+$$\mathbf{D}' = \left[ \sum_f \mathbf{d}_j \quad \sum_v \mathbf{d}_j \quad   \sum_s \mathbf{d}_j \right] $$
+
+
+f = fixed = {capacity_adj, gas_fixed_adj, oil_fixed_adj, CHP_fixed_adj, pollution_fixed_adj, pulverized_coal_fixed_adj, duct_burners_fixed_adj, supercritical_fixed_adj, age_fixed_adj, oil_age_fixed_adj, gas_pollution_fixed_adj}
+
+v = variable = {gen_adj, oil_variable_adj, pollution_variable_adj, age_variable_adj, fluidized_bed_variable_adj, CHP_variable_adj, supercritical_variable_adj, gas_age_variable_adj, duct_burners_variable_adj, oil_age_variable_adj}
+
+s = starts = {starts_adj, gas_starts_adj, oil_starts_adj}
 
 
 To calculate the final generator-level metrics of FOM, VOM, and SOM, we then divide $\mathbf{F}'$ element-wise by $\mathbf{Q}$ which has $m$ rows and 3 columns, the first being capacity, the second generation, and the third starts times capacity.
 
+If we put this into a mashup of python and R pseudocode it would look something like this:
+
+```python
+
+fixed_cols = [
+    "capacity_adj",
+    "gas_fixed_adj",
+    "oil_fixed_adj",
+    "CHP_fixed_adj",
+    "pollution_fixed_adj",
+    "pulverized_coal_fixed_adj",
+    "duct_burners_fixed_adj",
+    "supercritical_fixed_adj",
+    "age_fixed_adj",
+    "oil_age_fixed_adj",
+    "gas_pollution_fixed_adj",
+]
+
+variable_cols = [
+    "gen_adj",
+    "oil_variable_adj",
+    "pollution_variable_adj",
+    "age_variable_adj",
+    "fluidized_bed_variable_adj",
+    "CHP_variable_adj",
+    "supercritical_variable_adj",
+    "gas_age_variable_adj",
+    "duct_burners_variable_adj",
+    "oil_age_variable_adj",
+]
+
+start_cols = ["starts_adj", "gas_starts_adj", "oil_starts_adj"]
 
 
+def h(data):
+    # here we make all the adjusted columns that are the independent
+    # variables (from Patio Model Fossil Cost Analysis.R:1432:1553)
+    pass
+
+def calc_metrics(input_data, coefficients):
+    
+    # calculate independent variable values from any input data and select only those
+    # particular adjusted values that have regression coefficients
+    ind_var_values = h(input_data).select(coefficients.columns)
+    
+    # element-wise multiplication of independent variable values with coefficients
+    decomposed_fitted = ind_var_values * coefficients
+    
+    # real_fixed_opex_per_kW_no_starts_est
+    fom = decomposed_fitted.select(fixed_cols) / (input_data.select("capacity_mw") * 1000)
+    # real_variable_opex_per_MWh_est
+    vom = decomposed_fitted.select(variable_cols) / (input_data.select("gross_generation_mwh"))
+    # real_opex_per_kW_start
+    som = decomposed_fitted.select(fixed_cols) / (
+        input_data.select("capacity_mw") * input_data.select("generator_starts") * 1000
+    )
+    return fom, vom, som
+
+# add the additional adjusted columns that are the independent variables
+augmented = h(data_by_suplant)
+
+# make sure we are using all the independent variables in all the right places
+# this is a stand-in for where this should reall happen 
+assert sorted(ind_vars) == sorted(fixed_cols + variable_cols + start_cols)
+
+# run the regression, much more happens here like clustering though
+model = lm(dep_var ~ ind_vars, data=augmented)
+
+# Calculate the three types of metrics
+for_validation = calc_metrics(data_by_subplant, model.coefficients)
+
+assert sum(for_validation, axis='columns') == model.fitted_dependent_variable
+
+historical = calc_metrics(hist_data, model.coefficients)
+eternal_present = calc_metrics(ep_data, model.coefficients)
+
+
+```
