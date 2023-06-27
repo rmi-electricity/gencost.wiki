@@ -96,7 +96,7 @@ $$\mathbf{D}' = \left[ \sum_f \mathbf{d}_j \quad \sum_v \mathbf{d}_j \quad   \su
 
 To calculate the final generator-level metrics of FOM, VOM, and SOM, we then divide $\mathbf{F}'$ element-wise by $\mathbf{Q}$ which has $m$ rows and 3 columns, the first being capacity, the second generation, and the third starts times capacity.
 
-If we put this into a mashup of python and R pseudocode it would look something like this:
+If we put this into a mashup of python and R pseudocode it would look something like below. NOTE: the column lists here are samples, for the real version, see `regression_variables.csv`.
 
 ```python
 
